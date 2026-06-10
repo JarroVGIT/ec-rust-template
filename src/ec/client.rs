@@ -9,6 +9,7 @@ use std::path::PathBuf;
 type Aes256CbcDec = Decryptor<Aes256>;
 
 const BASE_URL: &str = "https://everybody.codes";
+const API_URL: &str = "https://api.everybody.codes";
 
 // Due to CDN issues, it was advised to not use the CDN URL anymore.
 // See https://www.reddit.com/r/everybodycodes/comments/1p75qfr/2025_please_update_your_tools/
@@ -91,11 +92,9 @@ impl Client {
     pub fn new() -> Result<Self, ClientError> {
         let session = Self::read_session()?;
         let event = Self::get_event()?;
-
         let http_client = reqwest::blocking::Client::builder()
             .build()
             .map_err(|e| ClientError::HttpError(e.to_string()))?;
-
         // Check if seed needs to be fetched
         let seed = match Self::get_seed() {
             Ok(s) => s,
@@ -214,7 +213,7 @@ impl Client {
     }
 
     pub fn fetch_decryption_key(&self, quest: u8, part: u8) -> Result<String, ClientError> {
-        let url = format!("{}/api/event/{}/quest/{}", BASE_URL, self.event, quest);
+        let url = format!("{}/event/{}/quest/{}", API_URL, self.event, quest);
 
         let response = self
             .http_client
