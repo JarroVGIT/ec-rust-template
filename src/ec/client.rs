@@ -8,8 +8,7 @@ use std::path::PathBuf;
 
 type Aes256CbcDec = Decryptor<Aes256>;
 
-const BASE_URL: &str = "https://everybody.codes";
-const API_URL: &str = "https://api.everybody.codes";
+const BASE_URL: &str = "https://api.everybody.codes";
 
 // Due to CDN issues, it was advised to not use the CDN URL anymore.
 // See https://www.reddit.com/r/everybodycodes/comments/1p75qfr/2025_please_update_your_tools/
@@ -157,7 +156,7 @@ impl Client {
     }
 
     pub fn fetch_user_seed(&self) -> Result<u32, ClientError> {
-        let url = format!("{}/api/user/me", BASE_URL);
+        let url = format!("{}/user/me", BASE_URL);
         let response = self
             .http_client
             .get(&url)
@@ -213,7 +212,7 @@ impl Client {
     }
 
     pub fn fetch_decryption_key(&self, quest: u8, part: u8) -> Result<String, ClientError> {
-        let url = format!("{}/event/{}/quest/{}", API_URL, self.event, quest);
+        let url = format!("{}/event/{}/quest/{}", BASE_URL, self.event, quest);
 
         let response = self
             .http_client
@@ -279,7 +278,7 @@ impl Client {
 
     pub fn submit_answer(&self, quest: u8, part: u8, answer: &str) -> Result<String, ClientError> {
         let url = format!(
-            "{}/api/event/{}/quest/{}/part/{}/answer",
+            "{}/event/{}/quest/{}/part/{}/answer",
             BASE_URL, self.event, quest, part
         );
 
